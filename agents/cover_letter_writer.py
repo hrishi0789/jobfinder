@@ -5,12 +5,10 @@ import os
 load_dotenv()
 
 llm = LLM(
-    model="aerolink/claude-opus-4-7",
+    model="openrouter/anthropic/claude-3.5-sonnet",
     is_litellm=True,
-    provider="aerolink",
-    custom_llm_provider="aerolink",
-    api_key=os.getenv("AEROLINK_API_KEY"),
-    base_url="https://capi.aerolink.lat/",
+    api_key=os.getenv("OPENROUTER_API_KEY"),
+    base_url="https://openrouter.ai/api/v1",
 )
 
 cover_letter_writer = Agent(
