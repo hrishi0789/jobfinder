@@ -4,11 +4,23 @@ import os
 
 load_dotenv()
 
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
+from tools.openrouter_utils import choose_openrouter_model
+
+selected_model = choose_openrouter_model(OPENROUTER_API_KEY)
+if selected_model is None:
+    selected_model = os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini")
+
+# Prefix with openrouter/ so LiteLLM routes it natively without api_base overrides
+if not selected_model.startswith("openrouter/"):
+    model_id = f"openrouter/{selected_model}"
+else:
+    model_id = selected_model
+
 llm = LLM(
-    model="openrouter/anthropic/claude-3.5-sonnet",
-    is_litellm=True,
-    api_key=os.getenv("OPENROUTER_API_KEY"),
-    base_url="https://openrouter.ai/api/v1",
+    model=model_id,
+    api_key=OPENROUTER_API_KEY,
+    max_tokens=3000,
 )
 
 #  Job description we're targeting 
